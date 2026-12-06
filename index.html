@@ -1,0 +1,407 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ketan... 💔</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #090910, #19101c, #08080e);
+    color: white;
+    font-family: Georgia, serif;
+    overflow-x: hidden;
+}
+
+/* Rain effect */
+
+.rain {
+    position: fixed;
+    top: -20px;
+    width: 1px;
+    height: 60px;
+    background: rgba(180, 190, 255, 0.3);
+    animation: rainfall linear infinite;
+    pointer-events: none;
+    z-index: 0;
+}
+
+@keyframes rainfall {
+    to {
+        transform: translateY(110vh);
+    }
+}
+
+/* Floating hearts */
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    color: #d85b79;
+    opacity: 0.4;
+    animation: floatUp 8s linear infinite;
+    pointer-events: none;
+    z-index: 0;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Main container */
+
+.container {
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+}
+
+.screen {
+    width: 100%;
+    max-width: 650px;
+    text-align: center;
+    padding: 35px 25px;
+    animation: appear 1.5s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.emoji {
+    font-size: 65px;
+    margin-bottom: 25px;
+    animation: heartbeat 2s infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.12); }
+}
+
+h1 {
+    font-size: 35px;
+    color: #f0b6c5;
+    margin-bottom: 20px;
+    line-height: 1.4;
+}
+
+.subtitle {
+    color: #c0b6c2;
+    font-size: 18px;
+    line-height: 1.8;
+    margin-bottom: 35px;
+}
+
+button {
+    background: linear-gradient(135deg, #a93c60, #6d2747);
+    color: white;
+    border: 1px solid #d77a98;
+    padding: 15px 30px;
+    font-size: 16px;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.3s;
+    font-family: Georgia, serif;
+    margin: 8px;
+}
+
+button:hover {
+    transform: scale(1.07);
+    box-shadow: 0 0 25px #b64d7180;
+}
+
+.message-box {
+    display: none;
+    background: rgba(255,255,255,0.045);
+    border: 1px solid rgba(230,150,180,0.25);
+    border-radius: 20px;
+    padding: 30px 24px;
+    margin-top: 25px;
+    box-shadow: 0 0 35px rgba(190,70,110,0.12);
+}
+
+.message {
+    color: #f3d5df;
+    font-size: 19px;
+    line-height: 2;
+    text-align: left;
+    white-space: pre-wrap;
+    min-height: 180px;
+}
+
+.question {
+    display: none;
+    font-size: 25px;
+    line-height: 1.6;
+    color: #ffb4c9;
+    margin-top: 30px;
+    animation: appear 2s ease;
+}
+
+.final-message {
+    display: none;
+    margin-top: 25px;
+    color: #eacbd5;
+    font-size: 20px;
+    line-height: 1.9;
+    animation: appear 2s ease;
+}
+
+.small {
+    color: #93828e;
+    font-size: 13px;
+    margin-top: 30px;
+}
+
+@media(max-width: 500px) {
+    h1 { font-size: 28px; }
+    .message { font-size: 17px; }
+    .question { font-size: 21px; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="rain-container"></div>
+<div id="heart-container"></div>
+
+<div class="container">
+
+    <!-- FIRST SCREEN -->
+
+    <div class="screen" id="welcome">
+
+        <div class="emoji">🥺💔</div>
+
+        <h1>Hey Ketan...</h1>
+
+        <p class="subtitle">
+            Can you listen to me for a minute?<br>
+            I have something in my heart<br>
+            that I really want you to understand.
+        </p>
+
+        <button onclick="openMessage()">
+            Open my heart 💔
+        </button>
+
+        <p class="small">
+            Some feelings are difficult to express...
+        </p>
+
+    </div>
+
+
+    <!-- SECOND SCREEN -->
+
+    <div class="screen" id="second" style="display:none">
+
+        <div class="emoji">💔</div>
+
+        <h1>Ketan, You Really Hurt Me...</h1>
+
+        <p class="subtitle">
+            Please read this till the end...
+        </p>
+
+        <div class="message-box" id="messageBox">
+
+            <div class="message" id="message"></div>
+
+        </div>
+
+        <div class="question" id="question">
+
+            Do you even realise how much you hurt me? 🥺
+
+        </div>
+
+        <button id="understandBtn"
+        style="display:none"
+        onclick="showFinal()">
+
+            I understand ❤️
+
+        </button>
+
+        <div class="final-message" id="final">
+
+            I never wanted to fight with you.<br>
+            I just wanted to feel loved, respected<br>
+            and understood by you.<br><br>
+
+            I hope someday you understand<br>
+            how much your words hurt me. 💔
+
+        </div>
+
+        <button id="againBtn"
+        style="display:none"
+        onclick="location.reload()">
+
+            Read again ↻
+
+        </button>
+
+        <p class="small">
+            Every word here comes from my heart...
+        </p>
+
+    </div>
+
+</div>
+
+
+<script>
+
+// RAIN GENERATOR
+
+for(let i = 0; i < 65; i++) {
+
+    let rain = document.createElement("div");
+
+    rain.className = "rain";
+
+    rain.style.left = Math.random() * 100 + "vw";
+
+    rain.style.animationDuration =
+    (1 + Math.random() * 2) + "s";
+
+    rain.style.animationDelay =
+    Math.random() * 5 + "s";
+
+    document.getElementById("rain-container")
+    .appendChild(rain);
+}
+
+
+// FLOATING HEARTS
+
+setInterval(() => {
+
+    let heart = document.createElement("div");
+
+    heart.className = "heart";
+    heart.innerHTML = "♡";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random() * 25) + "px";
+
+    document.getElementById("heart-container")
+    .appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 8000);
+
+}, 900);
+
+
+// OPEN MESSAGE
+
+function openMessage() {
+
+    document.getElementById("welcome").style.display = "none";
+
+    document.getElementById("second").style.display = "block";
+
+    document.getElementById("messageBox").style.display = "block";
+
+    typeMessage();
+
+}
+
+
+// TYPING ANIMATION
+
+const text = `You're so rude, Ketan...
+
+Tuzyat fakt ego bharla aahe.
+Tula mazyavar prem nahi rahila ka?
+
+Tu mala khup hurt kelas.
+Mazya friend la pan "ignore kar tila" asa kasa bolu shakto tu?
+
+Kiti cruel ahes re tuu...
+
+Honestly, mala kadhi vatlach navhta ki tu mazya baddal evdha hate manat thevla asshil.
+
+Mi kadhi expect nahi kela hota ki tu mala asa treat karshil.
+
+Tuzya words mule mala khup vait vatla...
+Especially karan he sagla tuzyakadun hotay.
+
+I never thought you could hurt me this much..
+tu mazya feelings smjun ka nahi ghet kadhi ka sarkh ignore krto tujha nkki prem ahe ka nahi yr kal tr yevda chngla bolt hotha nntr ky jhala tula actually you hate me and that's the fact which make me hurt and unhappy...s`;
+
+
+
+let index = 0;
+
+function typeMessage() {
+
+    if(index < text.length) {
+
+        document.getElementById("message").textContent +=
+        text.charAt(index);
+
+        index++;
+
+        setTimeout(typeMessage, 45);
+
+    } else {
+
+        setTimeout(() => {
+
+            document.getElementById("question").style.display = "block";
+
+            document.getElementById("understandBtn").style.display = "inline-block";
+
+        }, 1200);
+
+    }
+
+}
+
+
+// FINAL SCREEN
+
+function showFinal() {
+
+    document.getElementById("final").style.display = "block";
+
+    document.getElementById("understandBtn").style.display = "none";
+
+    document.getElementById("againBtn").style.display = "inline-block";
+
+}
+
+</script>
+
+</body>
+</html>
+
